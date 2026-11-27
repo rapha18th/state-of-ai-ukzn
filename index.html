@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State of AI · UKZN Plenary</title>
+<meta name="description" content="The current & future state of AI. A plenary by Quantilytix for UKZN and INSETA: the deck, the PDF and a hands-on notebook that runs on a free GPU.">
+<meta property="og:title" content="The current & future state of AI">
+<meta property="og:description" content="Read AI through economics. The deck, the PDF and a notebook you can run on a free GPU.">
+<meta property="og:image" content="slides/slide-01.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1A24'/%3E%3Ctext x='16' y='23' font-size='18' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23C8512A'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,500..900&family=Instrument+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F4F3; --card:#fff; --ink:#0E1A24; --ink-2:#4A5862; --line:#C9D3D1;
+  --teal:#0B7A75; --rust:#C8512A; --yellow:#E2AE14;
+  --f-display:"Big Shoulders","Arial Narrow",sans-serif;
+  --f-body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#07131D; --card:#0E1A24; --ink:#EEF2F1; --ink-2:#9FB0B8; --line:#24323D; --teal:#2DB3AC; --rust:#E06A42; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07131D; --card:#0E1A24; --ink:#EEF2F1; --ink-2:#9FB0B8; --line:#24323D; --teal:#2DB3AC; --rust:#E06A42; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.55 var(--f-body)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 0;display:flex;justify-content:space-between;align-items:center;font:500 .8rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+header span:last-child{color:var(--ink-2)}
+.hero{padding:56px 0 40px}
+.eyebrow{font:500 .85rem var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 14px}
+h1{font:900 clamp(3rem,9vw,7.5rem)/.9 var(--f-display);text-transform:uppercase;margin:0;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--rust)}
+.lede{max-width:40ch;font-size:clamp(1.1rem,1.6vw,1.35rem);color:var(--ink-2);margin:22px 0 0}
+.cover{display:block;margin-top:40px;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 50px -24px rgba(14,26,36,.35)}
+.cover img{display:block;width:100%;height:auto}
+h2{font:800 clamp(1.8rem,3.6vw,2.8rem)/1 var(--f-display);text-transform:uppercase;margin:64px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font:800 1.6rem/1 var(--f-display);text-transform:uppercase;margin:0}
+.card p{margin:0;color:var(--ink-2)}
+.tag{font:500 .75rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:8px;border:1px solid var(--line);font:500 .85rem var(--f-mono);text-decoration:none;background:transparent;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.claude{border-color:#D97757;color:#D97757}
+.btn.claude:hover{background:#D97757;color:#fff}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.strip a{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;position:relative}
+.strip img{display:block;width:100%;height:auto}
+.strip span{position:absolute;left:6px;bottom:6px;font:500 .7rem var(--f-mono);background:var(--ink);color:var(--bg);padding:2px 6px;border-radius:4px}
+.acts{counter-reset:a;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.acts li{display:flex;gap:12px;align-items:baseline}
+.acts b{font:800 1.4rem var(--f-display);color:var(--teal);min-width:1ch}
+footer{margin:80px 0 40px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font:500 .8rem var(--f-mono);color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span>Quantilytix · UKZN · INSETA</span><span>27 Nov 2026</span></header>
+
+  <section class="hero">
+    <p class="eyebrow">Plenary</p>
+    <h1>The current &amp; future<br>state of <em>AI</em></h1>
+    <p class="lede">Read AI through economics. Where the money flows, where it jams, and where South Africa wins.</p>
+    <div class="btns">
+      <a class="btn primary" href="deck.html">▶ Present the deck</a>
+      <a class="btn" href="state-of-ai-slides.pdf" download>↓ PDF</a>
+      <a class="btn claude" href="https://claude.ai/artifact/WKGUB7nAWzaS3DhuzGWZzM" target="_blank" rel="noopener">✳ Open in Claude</a>
+    </div>
+    <a class="cover" href="deck.html"><img src="slides/slide-01.png" alt="Title slide: The current and future state of AI" width="2400" height="1350"></a>
+  </section>
+
+  <h2>Take it with you</h2>
+  <div class="grid">
+    <article class="card">
+      <span class="tag">Interactive · HTML</span>
+      <h3>The deck</h3>
+      <p>Twenty-three live slides. Arrow keys to move. N for notes. R for a readable guide view.</p>
+      <div class="btns">
+        <a class="btn primary" href="deck.html">Open</a>
+        <a class="btn" href="deck.html" download="state-of-ai-deck.html">↓ HTML</a>
+        <a class="btn claude" href="https://claude.ai/artifact/WKGUB7nAWzaS3DhuzGWZzM" target="_blank" rel="noopener">✳ Open in Claude</a>
+      </div>
+    </article>
+    <article class="card">
+      <span class="tag">Print · PDF</span>
+      <h3>The slides</h3>
+      <p>Every slide as a page. For printing, offline reading and sharing by email.</p>
+      <div class="btns">
+        <a class="btn primary" href="state-of-ai-slides.pdf" target="_blank">Open</a>
+        <a class="btn" href="state-of-ai-slides.pdf" download>↓ PDF</a>
+        <a class="btn claude" data-ask="Read this slide deck PDF and summarise its argument in five points: {url}" href="#">✳ Ask Claude</a>
+      </div>
+    </article>
+    <article class="card">
+      <span class="tag">Hands-on · Python</span>
+      <h3>The notebook</h3>
+      <p>Run the talk on a free GPU. About 20 minutes. Saved outputs show a full run.</p>
+      <ol class="acts">
+        <li><b>0</b>A token has a price</li>
+        <li><b>1</b>Teach it a trade</li>
+        <li><b>2</b>Shrink it</li>
+        <li><b>3</b>Put it to work</li>
+      </ol>
+      <div class="btns">
+        <a class="btn primary" href="https://colab.research.google.com/github/rapha18th/state-of-ai-ukzn/blob/main/state-of-ai-notebook.ipynb" target="_blank" rel="noopener">Open in Colab</a>
+        <a class="btn" href="state-of-ai-notebook.ipynb" download>↓ .ipynb</a>
+        <a class="btn claude" data-ask="Walk me through this Jupyter notebook cell by cell, explaining what each part teaches: {url}" data-file="state-of-ai-notebook.ipynb" href="#">✳ Ask Claude</a>
+      </div>
+    </article>
+  </div>
+
+  <h2>Every slide</h2>
+  <div class="strip" id="strip"></div>
+
+  <footer>
+    <span>Quantilytix · UKZN · INSETA</span>
+    <a href="https://github.com/rapha18th/state-of-ai-ukzn">Source on GitHub</a>
+  </footer>
+</div>
+<script>
+const strip=document.getElementById('strip');
+for(let i=1;i<=23;i++){const n=String(i).padStart(2,'0');
+  strip.insertAdjacentHTML('beforeend',`<a href="slides/slide-${n}.png" target="_blank"><img loading="lazy" src="slides/slide-${n}.png" alt="Slide ${i}" width="2400" height="1350"><span>${n}</span></a>`)}
+document.querySelectorAll('[data-ask]').forEach(a=>{
+  const file=a.dataset.file||'state-of-ai-slides.pdf';
+  const url=new URL(file,location.href).href;
+  a.href='https://claude.ai/new?q='+encodeURIComponent(a.dataset.ask.replace('{url}',url));
+  a.target='_blank';a.rel='noopener';
+});
+</script>
+</body>
+</html>
